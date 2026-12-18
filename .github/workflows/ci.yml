@@ -1,6 +1,6 @@
 name: CI
 
-onm:
+on:
   push:
     branches:
       - main
