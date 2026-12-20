@@ -5,9 +5,12 @@ on:
     branches:
       - develop
 
-env:
-  PORT: ${{ vars.PORT }}
-  API_TOKEN: ${{ secrets.API_TOKEN }}
+    paths:
+      - 'src/**'
+      - 'tests/**'
+      - 'package.json'
+      - 'tsconfig.json'
+      - '.github/workflows/**'
 
 jobs:
   test:
