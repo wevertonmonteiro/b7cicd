@@ -32,7 +32,19 @@ jobs:
       - name: Checkout do código
         uses: actions/checkout@v4
 
+      - name: Conecta ao Tailscale
+        uses: tailscale/github-action@v4
+        with:
+          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+          oauth-secret: ${{ secrets.TS-OAUTH_SECRET }}
+          tags: tag:ci
+          ping: ${{ secrets.SSH_HOST}}
+
       - name: Configura a chave SSH
+        env:
+        SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+        SSH_HOST: ${{ secrets.SSH_HOST}}
+        SSH_PORT: ${{ secrets.SSH_PORT }}
         run: |
           mkdir -p ~/.ssh
           echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/deploy_key
